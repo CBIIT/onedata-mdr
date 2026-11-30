@@ -14,3 +14,5 @@ S79_NCI_CODEMAP.sql
 Run as ONEDATA_MD
 S79_MD.sql
 
+Run as ONEDATA_RA
+S79_RA.sql
