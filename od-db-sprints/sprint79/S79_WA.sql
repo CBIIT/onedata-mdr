@@ -6,7 +6,7 @@ END ;
 /
 
 
---- ONEDATA_WA_2
+--- S79_WA_2.
     
 create or replace TRIGGER TR_NCI_MDL_INS
 AFTER INSERT
