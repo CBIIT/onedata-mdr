@@ -130,4 +130,44 @@ and mdl.ver_nr = me.mdl_item_ver_nr and me.item_id = mec.mdl_elmnt_item_id and m
 	and vdst.NCI_STD_DTTYPE_ID = dt.dttype_id (+)
 	  and vdst.uom_id = uom.uom_id (+);
 
+---S79_WA_RA_2.sql
+
+
+set escape off;
+set define off;
+
+  CREATE OR REPLACE  VIEW VW_LIST_USR_CART_NM AS
+  SELECT CART_NM, CART_NM CART_NM_SPEC, CNTCT_SECU_ID, GUEST_USR_NM, CART_NM || ' : ' || CNTCT_SECU_ID CART_USR_NM, max(nvl(retain_ind,0)) RETAIN_IND, 
+  c.PARAM_VAL || '/Downloads/cdedirect.dsp?p_cntct_secu_id=' || trim(replace(CNTCT_SECU_ID,' ' ,'%20')) || '&p_guest_usr_nm=' || trim(replace(GUEST_USR_NM,' ' ,'%20')) ||'&p_cart_nm=' || trim(replace(CART_NM,' ' ,'%20')) || '&formatid=104&type=usr\Legacy_CDE_XML' ITEM_RPT_URL ,
+  c.PARAM_VAL || '/Downloads/cdedirect.dsp?p_cntct_secu_id=' || trim(replace(CNTCT_SECU_ID,' ' ,'%20')) || '&p_guest_usr_nm=' ||  trim(replace(GUEST_USR_NM,' ' ,'%20')) ||'&p_cart_nm=' || trim(replace(CART_NM,' ' ,'%20')) || '&formatid=103&type=usr\Legacy_CDE_Excel' ITEM_RPT_EXCEL ,
+  c.PARAM_VAL || '/Downloads/cdedirect.dsp?p_cntct_secu_id=' || trim(replace(CNTCT_SECU_ID,' ' ,'%20')) || '&p_guest_usr_nm=' ||  trim(replace(GUEST_USR_NM,' ' ,'%20')) ||'&p_cart_nm=' || trim(replace(CART_NM,' ' ,'%20')) || '&formatid=114&type=usr\Legacy_Prior_CDE_Excel' ITEM_RPT_PRIOR_EXCEL ,
+           user CREAT_USR_ID,
+            user LST_UPD_USR_ID,
+            0 FLD_DELETE,
+           sysdate LST_DEL_DT,
+           sysdate S2P_TRN_DT,
+           sysdate LST_UPD_DT,
+           sysdate CREAT_DT
+           from NCI_USR_CART , NCI_MDR_CNTRL c where nvl(nci_usr_cart.fld_delete,0)  =0  and  c.param_nm='DOWNLOAD_HOST' group by CART_NM, CNTCT_SECU_ID, GUEST_USR_NM , c.param_val;
+
+set escape off;
+set define off;
+
+  CREATE OR REPLACE  VIEW VW_LIST_USR_CART_NM_FORM AS
+  SELECT CART_NM, CART_NM CART_NM_SPEC, CNTCT_SECU_ID, GUEST_USR_NM, CART_NM || ' : ' || CNTCT_SECU_ID CART_USR_NM, max(nvl(retain_ind,0)) RETAIN_IND, 
+  c.PARAM_VAL || '/Downloads/frmdirect.dsp?p_cntct_secu_id=' || trim(replace(CNTCT_SECU_ID,' ' ,'%20')) || '&p_guest_usr_nm=' || trim(replace(GUEST_USR_NM,' ' ,'%20')) ||'&p_cart_nm=' || trim(replace(CART_NM,' ' ,'%20')) || '&formatid=105&type=usr\Form_Excel' FORMAT_105_EXCEL ,
+  c.PARAM_VAL || '/Downloads/frmdirect.dsp?p_cntct_secu_id=' || trim(replace(CNTCT_SECU_ID,' ' ,'%20')) || '&p_guest_usr_nm=' ||  trim(replace(GUEST_USR_NM,' ' ,'%20')) ||'&p_cart_nm=' || trim(replace(CART_NM,' ' ,'%20')) || '&formatid=115&type=usr\Form_Review_Excel' FORMAT_115_EXCEL_REVIEW,--Form Review Excel -formatid of 115
+  c.PARAM_VAL || '/Downloads/frmdirect.dsp?p_cntct_secu_id=' || trim(replace(CNTCT_SECU_ID,' ' ,'%20')) || '&p_guest_usr_nm=' ||  trim(replace(GUEST_USR_NM,' ' ,'%20')) ||'&p_cart_nm=' || trim(replace(CART_NM,' ' ,'%20')) || '&formatid=102&type=usr\Form_Legacy_Excel' FORMAT_102_LEGACY_EXCEL,
+  c.PARAM_VAL || '/Downloads/frmdirect.dsp?p_cntct_secu_id=' || trim(replace(CNTCT_SECU_ID,' ' ,'%20')) || '&p_guest_usr_nm=' ||  trim(replace(GUEST_USR_NM,' ' ,'%20')) ||'&p_cart_nm=' || trim(replace(CART_NM,' ' ,'%20')) || '&formatid=113&type=usr\Form_Printer_Friendly' FORMAT_113_PRINTER,
+  c.PARAM_VAL || '/Downloads/frmdirect.dsp?p_cntct_secu_id=' || trim(replace(CNTCT_SECU_ID,' ' ,'%20')) || '&p_guest_usr_nm=' ||  trim(replace(GUEST_USR_NM,' ' ,'%20')) ||'&p_cart_nm=' || trim(replace(CART_NM,' ' ,'%20')) || '&formatid=110&type=usr\Form_RAVE_ALS' FORMAT_110_RAVE,
+  c.PARAM_VAL || '/Downloads/frmdirect.dsp?p_cntct_secu_id=' || trim(replace(CNTCT_SECU_ID,' ' ,'%20')) || '&p_guest_usr_nm=' ||  trim(replace(GUEST_USR_NM,' ' ,'%20')) ||'&p_cart_nm=' || trim(replace(CART_NM,' ' ,'%20')) || '&formatid=109&type=usr\Form_RedCAP' FORMAT_109_REDCAP,
+           user CREAT_USR_ID,
+            user LST_UPD_USR_ID,
+            0 FLD_DELETE,
+           sysdate LST_DEL_DT,
+           sysdate S2P_TRN_DT,
+           sysdate LST_UPD_DT,
+           sysdate CREAT_DT
+           from NCI_USR_CART , NCI_MDR_CNTRL c where nvl(nci_usr_cart.fld_delete,0)  =0  and  c.param_nm='DOWNLOAD_HOST' group by CART_NM, CNTCT_SECU_ID, GUEST_USR_NM , c.param_val;
+
 
