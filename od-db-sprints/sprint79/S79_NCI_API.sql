@@ -60,7 +60,7 @@ apex_web_service.g_request_headers(2).value := 'application/json';
 end;
 /* “to” : “<emailAddress>”
 “subject”:”<subject>”
-“emailBody”:”<text>” /
+“emailBody”:”<text>” */
 procedure sendEmail (v_to in varchar2, v_subject in varchar2, v_body in clob)
 as
 v_int integer;
