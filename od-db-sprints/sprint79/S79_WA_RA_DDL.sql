@@ -26,7 +26,7 @@ commit;
 
 
 Insert into NCI_LLM_CNFG (LLM_MDL_VER,USE_CASE,PARAM_VAL) values ('CADSRAPI','LLM',
-'/rad/aws.bedrock:bedrock_rad/converse');
+'/rad/aws.bedrock:bedrock_rad/v1/converse');
 commit;
 
 
