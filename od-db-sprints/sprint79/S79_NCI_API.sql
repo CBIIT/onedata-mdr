@@ -57,12 +57,17 @@ procedure setStdRequestHdr
 as
 v_int integer;
 begin
-   apex_web_service.g_request_headers(1).name := 'User-Agent';
-    apex_web_service.g_request_headers(1).value := 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)';
+   apex_web_service.g_request_headers(2).name := 'User-Agent';
+    apex_web_service.g_request_headers(2).value := 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)';
     apex_web_service.g_request_headers(3).name := 'Content-Type';
     apex_web_service.g_request_headers(3).value := 'application/json';
-    apex_web_service.g_request_headers(2).name := 'accept';
-    apex_web_service.g_request_headers(2).value := 'application/json';
+    apex_web_service.g_request_headers(4).name := 'accept';
+    apex_web_service.g_request_headers(4).value := 'application/json';
+    apex_web_service.g_request_headers(1).name := 'Authorization';
+    apex_web_service.g_request_headers(1).value := 'Basic ' ||nci_api.getCFGParam('ISAPIUSERPWD') ;
+    
+  --  v_pwd := nci_api.getCFGParam('ISAPIUSERPWD');
+
 end;
 
 /* “to” : “<emailAddress>”
@@ -90,8 +95,8 @@ begin
   '",  "subject" : "' || v_subject || '",
   "emailBody" : "'|| v_body || '"}'
     ;
-   v_usr := nci_api.getCFGParam('ISAPIUSER');
-    v_pwd := nci_api.getCFGParam('ISAPIUSERPWD');
+   --v_usr := nci_api.getCFGParam('ISAPIUSER');
+    --v_pwd := nci_api.getCFGParam('ISAPIUSERPWD');
  
 dbms_output.put_line(l_url);  
 dbms_output.put_line(l_body);
@@ -100,8 +105,8 @@ dbms_output.put_line(l_body);
         p_url           => l_url,
         p_http_method   => 'POST',
         p_body          => l_body,
-        p_username     => v_usr,
-       p_password      => v_pwd,
+      --  p_username     => v_usr,
+      -- p_password      => v_pwd,
         p_scheme        => 'basic',
         p_wallet_path=> 'file:/app/oracle/product/dbhome/19.3.0.0/network/admin/oracle_wallet'
     );
@@ -129,8 +134,8 @@ BEGIN
    apex_web_service.g_request_headers.delete();
     apex_web_service.g_request_headers(1).name := 'User-Agent';
     apex_web_service.g_request_headers(1).value := 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)';
-    v_usr := nci_api.getCFGParam('ISAPIUSER');
-    v_pwd := nci_api.getCFGParam('ISAPIUSERPWD');
+   -- v_usr := nci_api.getCFGParam('ISAPIUSER');
+   -- v_pwd := nci_api.getCFGParam('ISAPIUSERPWD');
    
    l_body := '{
   "match_limit": 10,
@@ -161,7 +166,7 @@ BEGIN
         p_password      => v_pwd,
         p_scheme        => 'basic',
    -- p_body => 
-    --    p_credential_static_id => removed for Git,
+    --    p_credential_static_id => remove for Git
         p_wallet_path=> 'file:/app/oracle/product/dbhome/19.3.0.0/network/admin/oracle_wallet'
     );
               
@@ -183,8 +188,8 @@ begin
 
     apex_web_service.g_request_headers.delete();
     nci_api.setStdRequestHdr;
-    v_usr := nci_api.getCFGParam('ISAPIUSER');
-    v_pwd := nci_api.getCFGParam('ISAPIUSERPWD');
+    --v_usr := nci_api.getCFGParam('ISAPIUSER');
+   -- v_pwd := nci_api.getCFGParam('ISAPIUSERPWD');
   
     l_url := nci_api.getAPIUrl('LLM');
  -- l_url := 'https://cadsrapi-dev.cancer.gov/rad/aws.bedrock:bedrock_rad/v1/converse';
@@ -203,8 +208,8 @@ begin
         p_url           => l_url,
         p_http_method   => 'POST',
         p_body          => l_body,
-      p_username     => v_usr,
-     p_password      => v_pwd,
+     -- p_username     => v_usr,
+    -- p_password      => v_pwd,
         p_scheme        => 'basic',
         p_wallet_path=> 'file:/app/oracle/product/dbhome/19.3.0.0/network/admin/oracle_wallet'
     );
@@ -230,8 +235,8 @@ begin
 
     apex_web_service.g_request_headers.delete();
     nci_api.setStdRequestHdr;
-    v_usr := nci_api.getcfgParam('ISAPIUSER');
-    v_pwd := nci_api.getcfgParam('ISAPIUSERPWD');
+   -- v_usr := nci_api.getcfgParam('ISAPIUSER');
+   -- v_pwd := nci_api.getcfgParam('ISAPIUSERPWD');
   
     l_url := nci_api.getAPIUrl('LLM');
     l_prompt := nci_api.getLLMParam('ALL','DEFINITION');
@@ -249,8 +254,8 @@ dbms_output.put_line(l_body);
         p_url           => l_url,
         p_http_method   => 'POST',
         p_body          => l_body,
-        p_username     => v_usr,
-       p_password      => v_pwd,
+     --   p_username     => v_usr,
+      -- p_password      => v_pwd,
         p_scheme        => 'basic',
         p_wallet_path=> 'file:/app/oracle/product/dbhome/19.3.0.0/network/admin/oracle_wallet'
     );
