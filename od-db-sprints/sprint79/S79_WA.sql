@@ -7,8 +7,7 @@ END ;
 
 
 --- S79_WA_2.
-    
-create or replace TRIGGER TR_NCI_MDL_INS
+    create or replace TRIGGER TR_NCI_MDL_INS
 AFTER INSERT
    ON NCI_MDL
    FOR EACH ROW
@@ -50,6 +49,7 @@ end;
 end if;
 end;
 /
+
 
 alter table nci_mdr_cntrl add (
 	"CREAT_DT" DATE DEFAULT sysdate, 
