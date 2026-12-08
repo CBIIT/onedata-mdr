@@ -157,8 +157,8 @@ BEGIN
     apex_web_service.g_request_headers(2).name := 'accept';
     apex_web_service.g_request_headers(2).value := 'application/json'; */
     nci_api.setStdRequestHdr;
-    v_usr := nci_api.getCFGParam('ISAPIUSER');
-    v_pwd := nci_api.getCFGParam('ISAPIUSERPWD');
+  --  v_usr := nci_api.getCFGParam('ISAPIUSER');
+  --  v_pwd := nci_api.getCFGParam('ISAPIUSERPWD');
     
  --.set_header(l_http_req, 'Authorization', l_enc_auth);
     -- 4. Make Request using stored credentials
@@ -166,11 +166,11 @@ BEGIN
         p_url           => l_url,
         p_http_method   => 'POST',
         p_body          => l_body,
-        p_username     => v_usr,
-        p_password      => v_pwd,
+    --   p_username     => v_usr,
+     --   p_password      => v_pwd,
         p_scheme        => 'basic',
    -- p_body => 
-    --    p_credential_static_id => 'AIzaSyC1fMXLBGFkd88g6GdikdfKKBqWfitzPjU',
+    --    p_credential_static_id => 'hidden for git',
         p_wallet_path=> 'file:/app/oracle/product/dbhome/19.3.0.0/network/admin/oracle_wallet'
     );
   dbms_output.put_line(l_response);
